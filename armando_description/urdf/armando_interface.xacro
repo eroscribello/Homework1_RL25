@@ -1,0 +1,81 @@
+<?xml  version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+ <gazebo>  
+    <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+    <parameters>$(find armando_description)/config/armando_controllers.yaml</parameters>
+      <controller_manager_prefix_node_name>controller_manager</controller_manager_prefix_node_name>
+    </plugin>
+  </gazebo>
+ <xacro:include filename = "$(find armando_description)/urdf/ros2_control/joint_initial_pos.xacro"/>
+  <ros2_control name="HardwareInterface_Ignition" type="system">
+
+    <hardware>
+      <plugin>ign_ros2_control/IgnitionSystem</plugin> 
+    </hardware>
+  	
+	<joint name="$j0">
+    	<command_interface name="position" />
+   		<param name="min">-2.96</param>
+     		<param name="max">2.96</param>
+    	<state_interface name="position">
+       	<param name="initial_value">0.9</param>
+      </state_interface>
+      <state_interface name="velocity">
+              <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="effort">
+              <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>   
+    <joint name="$j1">
+    	<command_interface name="position" />
+   		<param name="min">-2.96</param>
+     		<param name="max">2.96</param>
+    	<state_interface name="position">
+       	<param name="initial_value">0.9</param>
+      </state_interface>
+      <state_interface name="velocity">
+              <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="effort">
+              <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="$j2">
+    	<command_interface name="position" />
+   		<param name="min">-2.96</param>
+     		<param name="max">2.96</param>
+    	<state_interface name="position">
+       	<param name="initial_value">0.9</param>
+      </state_interface>
+      <state_interface name="velocity">
+              <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="effort">
+              <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="$j3">
+    	<command_interface name="position" />
+   		<param name="min">-2.96</param>
+     		<param name="max">2.96</param>
+    	<state_interface name="position">
+       	<param name="initial_value">0.9</param>
+      </state_interface>
+      <state_interface name="velocity">
+              <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="effort">
+              <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>           
+      	                     
+            
+  
+    <xacro:joint_ros2_control name="j0" initial_pos=".9"/>   
+    <xacro:joint_ros2_control name="j1" initial_pos=".2"/>   
+    <xacro:joint_ros2_control name="j2" initial_pos=".7"/>   
+    <xacro:joint_ros2_control name="j3" initial_pos=".6"/>   
+  </ros2_control>
+ </robot>
